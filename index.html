@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UltraRealFlightSim - Web</title>
+
+  <!-- CesiumJS from CDN (no local download required) -->
+  <script src="https://cesium.com/downloads/cesiumjs/releases/1.125/Build/Cesium/Cesium.js"></script>
+  <link href="https://cesium.com/downloads/cesiumjs/releases/1.125/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+
+  <style>
+    html, body, #cesiumContainer {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background: #000;
+    }
+    #overlay {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      color: white;
+      font-family: system-ui, sans-serif;
+      background: rgba(0,0,0,0.6);
+      padding: 10px 14px;
+      border-radius: 8px;
+      z-index: 10;
+      max-width: 320px;
+    }
+    #overlay h1 {
+      margin: 0 0 6px 0;
+      font-size: 16px;
+    }
+    #overlay p {
+      margin: 0;
+      font-size: 13px;
+      opacity: 0.9;
+    }
+  </style>
+</head>
+<body>
+  <div id="cesiumContainer"></div>
+
+  <div id="overlay">
+    <h1>UltraRealFlightSim (Web)</h1>
+    <p>Real-world terrain via CesiumJS</p>
+    <p>Zero downloads for players</p>
+    <p style="margin-top:8px; opacity:0.7;">Basic globe loaded. Flight controls coming next.</p>
+  </div>
+
+  <script>
+    // Basic Cesium viewer with real-world imagery and terrain
+    // Note: For full Cesium World Terrain + high-quality imagery you normally need a free Cesium ion access token.
+    // We start with default imagery so it works immediately.
+
+    const viewer = new Cesium.Viewer('cesiumContainer', {
+      terrain: Cesium.Terrain.fromWorldTerrain(),
+      animation: false,
+      timeline: false,
+      baseLayerPicker: true,
+      geocoder: true,
+      homeButton: true,
+      sceneModePicker: true,
+      navigationHelpButton: true,
+      fullscreenButton: true
+    });
+
+    // Start the camera at a nice location (example: near Hong Kong / southern China area)
+    viewer.camera.setView({
+      destination: Cesium.Cartesian3.fromDegrees(114.17, 22.32, 25000),
+      orientation: {
+        heading: Cesium.Math.toRadians(0),
+        pitch: Cesium.Math.toRadians(-35),
+        roll: 0.0
+      }
+    });
+
+    // Optional: hide the default Cesium credits for cleaner look (re-enable later if needed)
+    // viewer.cesiumWidget.creditContainer.style.display = "none";
+
+    console.log("UltraRealFlightSim-Web: CesiumJS globe loaded");
+  </script>
+</body>
+</html>
